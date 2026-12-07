@@ -29,7 +29,7 @@ import { LoginResDto, PasskeyAuthOptionResDto } from './dto/res.dto';
 
 @ApiTags('auth')
 @Controller('auth')
-@UsePipes(ValidationPipe)
+@UsePipes(new ValidationPipe({ transform: true }))
 @UseInterceptors(OtelClassSerializerInterceptor)
 @UseFilters(new ExceptionLoggerFilter())
 export class AuthController {
