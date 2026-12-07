@@ -86,7 +86,7 @@ export class UserService {
   }
 
   async checkEmail(email: string): Promise<boolean> {
-    return await this.userRepository.checkEmail(email);
+    return await this.userRepository.checkEmail(email.toLowerCase());
   }
 
   async findUserConsentByUuid({
