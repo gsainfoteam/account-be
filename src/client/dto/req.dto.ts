@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RoleType, TokenEndpointAuthMethod } from '@prisma/client';
+import { Transform } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
@@ -112,6 +113,9 @@ export class UpdateClientDto {
 export class MemberEmailDto {
   @ApiProperty({ example: 'student@gist.ac.kr' })
   @IsEmail()
+  @Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.toLowerCase() : value,
+  )
   email!: string;
 }
 
