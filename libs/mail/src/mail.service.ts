@@ -48,7 +48,8 @@ export class MailService {
     this.logger.log(`send certification email to ${email}`);
     await this.transporter
       .sendMail({
-        to: email,
+        // object form skips nodemailer's address list parser
+        to: { name: '', address: email },
         from,
         subject,
         html: content,

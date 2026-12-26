@@ -27,7 +27,7 @@ const config: Config.InitialOptions = {
   preset: 'ts-jest',
   moduleDirectories: ['node_modules', '<rootDir>/libs'],
   modulePaths: ['<rootDir>/libs'],
-  roots: ['<rootDir>/src/'],
+  roots: ['<rootDir>/src/', '<rootDir>/libs/'],
 };
 
 export default config;
